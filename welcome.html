@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome | UNIFind AI</title><link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body.auth-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 20%,#35206d 0,transparent 40%),radial-gradient(ellipse at 15% 80%,#21144d 0,transparent 38%),#090713;color:#f8f5ff;font-family:'Plus Jakarta Sans',sans-serif;display:grid;place-items:center;overflow-x:hidden}
+.auth-shell{width:min(1100px,92vw);padding:36px 0}.auth-brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.15rem;letter-spacing:.04em}.auth-brand .mark{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#a78bfa,#6d28d9);display:grid;place-items:center;box-shadow:0 0 35px #8b5cf688;font-size:1.35rem}
+.welcome-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center;margin-top:65px}.eyebrow{color:#c4b5fd;letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;font-weight:700}.welcome-title{font-size:clamp(2.6rem,6vw,5.1rem);line-height:1.04;margin:17px 0;background:linear-gradient(100deg,#fff,#c4b5fd 55%,#a78bfa);background-clip:text;color:transparent;animation:rise .9s both}.welcome-copy{color:#c8c1d9;line-height:1.8;max-width:600px}.welcome-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}.primary-link,.secondary-link{border:0;text-decoration:none;border-radius:13px;padding:14px 22px;font-weight:800;cursor:pointer}.primary-link{color:white;background:linear-gradient(120deg,#8b5cf6,#6d28d9);box-shadow:0 10px 35px #7c3aed55}.secondary-link{color:#e9ddff;border:1px solid #59457f;background:#ffffff08}.orb-wrap{height:360px;display:grid;place-items:center;position:relative}.orb{width:245px;height:245px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#e9d5ff,#9b6df4 20%,#5125a8 55%,#160b35 75%);box-shadow:0 0 50px #8b5cf6aa,0 0 130px #6d28d966;animation:float 5s ease-in-out infinite}.orbit{position:absolute;width:330px;height:130px;border:1px solid #a78bfa88;border-radius:50%;transform:rotate(-28deg);animation:spin 14s linear infinite}.orbit.two{transform:rotate(55deg);width:360px;height:160px;animation-direction:reverse}.orb-core{position:absolute;color:white;font-size:4rem;text-shadow:0 0 25px #fff}.feature-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.feature-chip{padding:9px 12px;border:1px solid #ffffff20;border-radius:999px;color:#ddd3f5;background:#ffffff08;font-size:.8rem}@keyframes float{50%{transform:translateY(-15px)}}@keyframes spin{to{transform:rotate(332deg)}}@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}@media(max-width:760px){.welcome-grid{grid-template-columns:1fr;margin-top:40px}.orb-wrap{height:260px}.orb{width:180px;height:180px}.orbit{width:260px}}
+</style></head>
+<body class="auth-body"><main class="auth-shell">
+<div class="auth-brand"><span class="mark">✦</span><span>UNIFind <span style="color:#a78bfa">AI</span></span></div>
+<section class="welcome-grid"><div><div class="eyebrow">LPU Campus Lost & Found Ecosystem</div>
+<h1 class="welcome-title">Lost something?<br>Find your way back.</h1>
+<p class="welcome-copy">A centralized campus experience to report lost belongings, discover found items, explore smart matching and make recovery more organised.</p>
+<div class="welcome-actions"><a class="primary-link" href="auth.html">Continue to UNIFind <span aria-hidden="true">→</span></a><a class="secondary-link" href="#features">Explore features</a></div>
+<div class="feature-row" id="features"><span class="feature-chip">✧ Lost & Found Reports</span><span class="feature-chip">✧ Chrono-Match Demo</span><span class="feature-chip">✧ Campus Vault Map</span></div></div>
+<div class="orb-wrap" aria-hidden="true"><div class="orbit"></div><div class="orbit two"></div><div class="orb"></div><div class="orb-core">✦</div></div></section>
+<p style="margin-top:55px;color:#807895;font-size:.78rem">Student prototype • Flask backend • SQLite database • Semantic text matching</p>
+</main></body></html>

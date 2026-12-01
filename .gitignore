@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Local app data (do not commit student data)
+unifind.db
+uploads/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/

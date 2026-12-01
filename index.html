@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNIFind AI | Campus Lost & Found</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>
+  // Mandatory sign-in gate: users cannot open the app without a local session.
+  if (!localStorage.getItem('unifind_session')) {
+    window.location.replace('welcome.html');
+  }
+</script>
+
+</head>
+<body class="dark-theme">
+  <!-- Navigation Bar -->
+  <header class="navbar-wrapper">
+    <div class="container navbar">
+      <div class="brand-group">
+        <div class="logo-box">
+          <i class="fa-solid fa-box-open brand-icon"></i>
+          <span class="pulse-dot"></span>
+        </div>
+        <div>
+          <div class="brand-name">UNIFind <span class="highlight">AI</span></div>
+          <div class="brand-sub">LPU Campus Ecosystem</div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#feed" class="nav-link active"><i class="fa-solid fa-list-check"></i> Live Items</a>
+        <a href="#kiosk" class="nav-link"><i class="fa-solid fa-microchip"></i> AI Kiosk Scanner</a>
+        <a href="#matcher" class="nav-link"><i class="fa-solid fa-wand-magic-sparkles"></i> Chrono-Match</a>
+        <a href="#campus-map" class="nav-link"><i class="fa-solid fa-map-location-dot"></i> Vault Map</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span id="signedInUser" class="signed-in-user" aria-live="polite"></span>
+        <button id="logoutBtn" class="btn btn-secondary btn-sm" type="button"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        <button id="themeToggle" class="icon-btn" title="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="openReportModalBtn" class="btn btn-primary">
+          <i class="fa-solid fa-plus"></i> Report Lost Item
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <div class="pill-tag">
+          <i class="fa-solid fa-sparkles"></i> AI-Powered Lost & Found Innovation
+        </div>
+        <h1 class="hero-title">
+          Never Lose What Matters On Our <span class="gradient-text">600-Acre Campus.</span>
+        </h1>
+        <p class="hero-desc">
+          Replacing chaotic WhatsApp groups and lost hopes with <strong>UNIFind Pods</strong>: autonomous physical drop-vaults equipped with computer vision OCR, zero-knowledge ownership challenges, and spatio-temporal AI matching.
+        </p>
+        <div class="hero-cta-group">
+          <button class="btn btn-primary btn-lg" onclick="document.getElementById('kiosk').scrollIntoView({behavior:'smooth'})">
+            <i class="fa-solid fa-camera"></i> Launch Kiosk Simulator
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-number">4.2 hrs</div>
+            <div class="stat-label">Avg Recovery Time (vs 14 days)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">98.6%</div>
+            <div class="stat-label">AI OCR Accuracy on LPU IDs</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">0%</div>
+            <div class="stat-label">Fraudulent Claim Rate</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="kiosk-3d-card">
+          <div class="card-glow"></div>
+          <div class="kiosk-status-head">
+            <span class="live-indicator"><span class="blink"></span> VAULT SYSTEM ONLINE</span>
+            <span class="kiosk-id">CENTRAL-LIB-POD-01</span>
+          </div>
+          <div class="kiosk-mock-screen">
+            <div class="scanner-laser"></div>
+            <div class="mock-item-preview">
+              <i class="fa-solid fa-id-card mock-icon"></i>
+              <div class="mock-details">
+                <span class="meta-tag">AI SCAN SUCCESS</span>
+                <h4>LPU Identity Card</h4>
+                <p>Reg: 12408921 • Block 34 Desk 12</p>
+              </div>
+            </div>
+          </div>
+          <div class="kiosk-footer-metrics">
+            <div><i class="fa-solid fa-lock"></i> Auto-Locked in Locker #08</div>
+            <div class="text-accent"><i class="fa-solid fa-bell"></i> Owner Notified on UMS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Feed & Filter Section -->
+  <section id="feed" class="section-padding">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-title">Live Campus Item Stream</h2>
+          <p class="section-subtitle">Real-time status of reported lost essentials and items secured in campus UNIFind pods.</p>
+        </div>
+        <div class="feed-controls">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search by item name, block, or ID...">
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all">All Items</button>
+          <button class="filter-btn" data-filter="lost"><i class="fa-solid fa-circle-question"></i> Reported Lost</button>
+          <button class="filter-btn" data-filter="vault"><i class="fa-solid fa-vault"></i> In Smart Vault</button>
+          <button class="filter-btn" data-filter="claimed"><i class="fa-solid fa-circle-check"></i> Safely Returned</button>
+        </div>
+
+        <div class="campus-zone-dropdown">
+          <i class="fa-solid fa-location-dot"></i>
+          <select id="locationFilter">
+            <option value="all">All LPU Zones</option>
+            <option value="Central Library">Central Library</option>
+            <option value="Block 34 (CSE/IT)">Block 34 (CSE/IT)</option>
+            <option value="Block 36 (Tech Labs)">Block 36 (Tech Labs)</option>
+            <option value="Uni-Mall">Uni-Mall Food & Shopping</option>
+            <option value="Baldev Raj Mittal Unipolis">Unipolis Auditorium</option>
+            <option value="Boys Hostel 4 / Girls Hostel 1">Hostel Complexes</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Items Grid -->
+      <div class="items-grid" id="itemsGrid">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive digital kiosk prototype for the UNIFind AI concept -->
+  <section id="kiosk" class="section-padding section-alt">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="pill-tag"><i class="fa-solid fa-robot"></i> Digital Kiosk Prototype</span>
+        <h2 class="section-title">UNIFind Autonomous Kiosk Simulator</h2>
+        <p class="section-subtitle">Experience how a student who finds a lost item deposits it into a physical smart vault without manual security paperwork.</p>
+      </div>
+
+      <div class="kiosk-simulator-box">
+        <div class="kiosk-hardware-frame">
+          <div class="kiosk-top-bar">
+            <div class="camera-lens"><span class="lens-reflection"></span></div>
+            <div class="kiosk-brand">UNIFind Pod v2.4 • Integrated Computer Vision</div>
+          </div>
+
+          <div class="kiosk-split-view">
+            <!-- Left: Interaction Tray -->
+            <div class="tray-panel">
+              <h3>1. Deposit Item into Tray</h3>
+              <p>Select a sample found item to place into the scanner chamber:</p>
+
+              <div class="preset-items-grid">
+                <button class="preset-item-card" data-preset="idcard">
+                  <i class="fa-solid fa-id-card"></i>
+                  <span>LPU Student ID</span>
+                </button>
+                <button class="preset-item-card" data-preset="airpods">
+                  <i class="fa-solid fa-headphones"></i>
+                  <span>AirPods Pro Case</span>
+                </button>
+                <button class="preset-item-card" data-preset="calculator">
+                  <i class="fa-solid fa-calculator"></i>
+                  <span>Casio fx-991CW</span>
+                </button>
+                <button class="preset-item-card" data-preset="bottle">
+                  <i class="fa-solid fa-bottle-water"></i>
+                  <span>Milton Flask</span>
+                </button>
+              </div>
+
+              <div class="form-group custom-tray-input">
+                <label>Or Scan Custom Item:</label>
+                <input type="text" id="customItemName" placeholder="e.g., HP Laptop Charger, Room Key 402...">
+              </div>
+
+              <div class="form-group">
+                <label>Pod Location:</label>
+                <select id="kioskPodLocation">
+                  <option value="Central Library Ground Floor">Central Library Ground Floor (Vault 01)</option>
+                  <option value="Block 34 CSE Entrance">Block 34 CSE Entrance (Vault 02)</option>
+                  <option value="Uni-Mall Gate 1">Uni-Mall Gate 1 (Vault 03)</option>
+                  <option value="Unipolis Open Stage">Unipolis Open Stage (Vault 04)</option>
+                </select>
+              </div>
+
+              <button id="startScanBtn" class="btn btn-primary btn-block">
+                <i class="fa-solid fa-radar"></i> Initiate Multi-Angle AI Scan
+              </button>
+            </div>
+
+            <!-- Right: Scanning Chamber & OCR Output -->
+            <div class="chamber-panel">
+              <div class="chamber-display" id="chamberDisplay">
+                <div class="scan-laser-line" id="scanLaser"></div>
+                <div class="chamber-center-content" id="chamberCenterContent">
+                  <i class="fa-solid fa-box-open empty-chamber-icon"></i>
+                  <p>Chamber Ready. Place an item on the tray.</p>
+                </div>
+              </div>
+
+              <div class="ocr-terminal">
+                <div class="terminal-header">
+                  <span class="term-dot red"></span>
+                  <span class="term-dot yellow"></span>
+                  <span class="term-dot green"></span>
+                  <span class="term-title">OCR & Computer Vision Telemetry</span>
+                </div>
+                <div class="terminal-body" id="terminalLogs">
+                  <p class="term-line info">> System ready. Optical sensors calibrated.</p>
+                  <p class="term-line info">> Awaiting item placement in deposit chamber...</p>
+                </div>
+              </div>
+
+              <div class="chamber-footer-action">
+                <button id="depositToVaultBtn" class="btn btn-success btn-block" disabled>
+                  <i class="fa-solid fa-vault"></i> Secure in Vault Locker & Publish Alert
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chrono-Match Section (Spatio-Temporal Matching) -->
+  <section id="matcher" class="section-padding">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="pill-tag"><i class="fa-solid fa-clock-rotate-left"></i> Intelligent Chrono-Matching</span>
+        <h2 class="section-title">AI Spatio-Temporal Match Engine</h2>
+        <p class="section-subtitle">How our algorithm correlates lost complaints with UNIFind inventory based on campus class schedules and locations.</p>
+      </div>
+
+      <div class="matcher-card">
+        <div class="matcher-inputs">
+          <div class="form-group">
+            <label><i class="fa-solid fa-tag"></i> Item You Lost</label>
+            <input type="text" id="matchItemInput" placeholder="e.g., Black wireless earbuds, Student ID card...">
+          </div>
+          <div class="form-group">
+            <label><i class="fa-solid fa-map-pin"></i> Last Suspected Location</label>
+            <select id="matchLocationInput">
+              <option value="Central Library">Central Library (Reading Hall / Desk)</option>
+              <option value="Block 34 (CSE/IT)">Block 34 (CSE Labs / 2nd Floor)</option>
+              <option value="Uni-Mall">Uni-Mall (Food Court / Gym)</option>
+              <option value="Block 36 (Tech Labs)">Block 36 (Robotics / IoT Labs)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><i class="fa-solid fa-calendar-day"></i> Approximate Time Range</label>
+            <select id="matchTimeInput">
+              <option value="morning">Morning (09:00 AM - 12:00 PM)</option>
+              <option value="afternoon">Afternoon (12:00 PM - 03:00 PM)</option>
+              <option value="evening">Evening (03:00 PM - 07:00 PM)</option>
+            </select>
+          </div>
+          <button id="runMatchEngineBtn" class="btn btn-primary">
+            <i class="fa-solid fa-brain"></i> Run Chrono-Spatial Match
+          </button>
+        </div>
+
+        <div class="matcher-results" id="matcherResults">
+          <div class="match-placeholder">
+            <i class="fa-solid fa-microchip"></i>
+            <h4>Run a query to evaluate correlation with campus vault deposits</h4>
+            <p>Our algorithm compares OCR timestamps, location proximity score, and visual descriptors.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Campus Map Section -->
+  <section id="campus-map" class="section-padding section-alt">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="pill-tag"><i class="fa-solid fa-network-wired"></i> Infrastructure Grid</span>
+        <h2 class="section-title">LPU UNIFind Pod Locations</h2>
+        <p class="section-subtitle">Autonomous vaults strategically positioned at heavy student footfall intersections.</p>
+      </div>
+
+      <div class="map-container-card">
+        <div class="campus-map-interactive">
+          <div class="lpu-map-canvas" id="lpuMap">
+            <!-- Simulated Campus Nodes -->
+            <div class="map-bg-grid"></div>
+
+            <div class="map-node node-block34" data-vault="Vault 02 - Block 34 (CSE)">
+              <div class="pin"><i class="fa-solid fa-vault"></i></div>
+              <span class="node-label">Block 34 (CSE)</span>
+              <div class="node-status">12/16 Lockers Available</div>
+            </div>
+
+            <div class="map-node node-library" data-vault="Vault 01 - Central Library">
+              <div class="pin active-pin"><i class="fa-solid fa-vault"></i></div>
+              <span class="node-label">Central Library</span>
+              <div class="node-status">7/16 Lockers Available</div>
+            </div>
+
+            <div class="map-node node-unimall" data-vault="Vault 03 - Uni-Mall">
+              <div class="pin"><i class="fa-solid fa-vault"></i></div>
+              <span class="node-label">Uni-Mall</span>
+              <div class="node-status">14/16 Lockers Available</div>
+            </div>
+
+            <div class="map-node node-unipolis" data-vault="Vault 04 - Unipolis">
+              <div class="pin"><i class="fa-solid fa-vault"></i></div>
+              <span class="node-label">Unipolis Auditorium</span>
+              <div class="node-status">15/16 Lockers Available</div>
+            </div>
+
+            <div class="map-node node-hostels" data-vault="Vault 05 - Hostel Quad">
+              <div class="pin"><i class="fa-solid fa-vault"></i></div>
+              <span class="node-label">Hostel Hub (BH4 & GH1)</span>
+              <div class="node-status">9/16 Lockers Available</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vault-status-sidebar">
+          <h3><i class="fa-solid fa-shield-halved"></i> Active Pod Network Status</h3>
+          <div class="pod-list">
+            <div class="pod-item active">
+              <div class="pod-info">
+                <h4>Vault 01 • Central Library</h4>
+                <p>Status: <span class="status-green">Operational</span> • 9 Items Secured</p>
+              </div>
+              <span class="pod-battery"><i class="fa-solid fa-wifi"></i> 5G Linked</span>
+            </div>
+            <div class="pod-item">
+              <div class="pod-info">
+                <h4>Vault 02 • Block 34 (CSE Hub)</h4>
+                <p>Status: <span class="status-green">Operational</span> • 4 Items Secured</p>
+              </div>
+              <span class="pod-battery"><i class="fa-solid fa-wifi"></i> 5G Linked</span>
+            </div>
+            <div class="pod-item">
+              <div class="pod-info">
+                <h4>Vault 03 • Uni-Mall Lower Ground</h4>
+                <p>Status: <span class="status-green">Operational</span> • 2 Items Secured</p>
+              </div>
+              <span class="pod-battery"><i class="fa-solid fa-wifi"></i> 5G Linked</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <!-- Report Lost Item Modal -->
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal-window">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <i class="fa-solid fa-circle-plus modal-icon"></i>
+          <div>
+            <h3>Report a Lost Item</h3>
+            <p>Broadcast your item to the UNIFind AI Chrono-Matching Network</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="closeReportModalBtn">&times;</button>
+      </div>
+
+      <form id="reportLostForm" class="modal-form">
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label>Item Name *</label>
+            <input type="text" id="lostItemName" required placeholder="e.g., Casio Scientific Calculator">
+          </div>
+          <div class="form-group flex-1">
+            <label>Category *</label>
+            <select id="lostCategory" required>
+              <option value="Electronics">Electronics & Gadgets</option>
+              <option value="ID & Documents">Student ID & Official Docs</option>
+              <option value="Stationery">Stationery & Calculators</option>
+              <option value="Personal Belongings">Bottles, Wallets & Keys</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label>Last Seen LPU Location *</label>
+            <select id="lostLocation" required>
+              <option value="Central Library">Central Library</option>
+              <option value="Block 34 (CSE/IT)">Block 34 (CSE/IT)</option>
+              <option value="Block 36 (Tech Labs)">Block 36 (Tech Labs)</option>
+              <option value="Uni-Mall">Uni-Mall</option>
+              <option value="Baldev Raj Mittal Unipolis">Unipolis Auditorium</option>
+              <option value="Boys Hostel 4 / Girls Hostel 1">Hostel Complexes</option>
+            </select>
+          </div>
+          <div class="form-group flex-1">
+            <label>Approximate Date & Time *</label>
+            <input type="datetime-local" id="lostDateTime" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Distinct Identifying Marks (Used for Verification Challenge) *</label>
+          <textarea id="lostDescription" rows="2" required placeholder="Mention specific stickers, scratches, case color, or serial digits that prove you own it..."></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="lostItemPhoto">Upload Item Photo (Optional)</label>
+          <input type="file" id="lostItemPhoto" accept="image/*">
+          <small class="form-hint">Add a clear photo to help other students recognize the item.</small>
+          <div id="lostItemPhotoPreview" class="photo-preview" hidden>
+            <img id="lostItemPhotoPreviewImage" alt="Preview of uploaded lost item">
+            <button type="button" class="btn btn-secondary btn-sm" id="removeLostItemPhoto">Remove Photo</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label>Your Name *</label>
+            <input type="text" id="ownerName" required placeholder="Your registered name">
+          </div>
+          <div class="form-group flex-1">
+            <label>LPU Reg. Number *</label>
+            <input type="text" id="ownerReg" required placeholder="Your registered LPU registration number">
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelReportBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Publish Lost Alert</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ownership Verification & Claim Modal -->
+  <div class="modal-backdrop" id="claimModal">
+    <div class="modal-window">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <i class="fa-solid fa-shield-halved modal-icon text-accent"></i>
+          <div>
+            <h3>Zero-Knowledge Ownership Challenge</h3>
+            <p>Prove genuine ownership to receive your Smart Vault unlock pass</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="closeClaimModalBtn">&times;</button>
+      </div>
+
+      <div class="claim-body" id="claimBody">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <div class="brand-name">UNIFind <span class="highlight">AI</span></div>
+        <p>A Design Thinking & Innovation Capstone Project for LPU B.Tech CSE (First Semester).</p>
+      </div>
+      <div class="footer-meta">
+        <p>Built with Vanilla HTML5, CSS3, & Modern JavaScript.</p>
+        <p class="tag-accent">Implemented Software Innovation • AI-Assisted Lost & Found</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="storage.js"></script>\n  <script src="app.js"></script>
+</body>
+</html>
